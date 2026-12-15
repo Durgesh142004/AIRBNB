@@ -89,6 +89,8 @@ pip install pandas numpy matplotlib seaborn jupyter
 ```
 
 Open the notebook in Jupyter and run the cells.
+<img width="596" height="544" alt="Screenshot (184)" src="https://github.com/user-attachments/assets/20100733-e016-4181-ac17-60de7b240ab1" />
+
 
 ## 👨‍💻 Author
 
