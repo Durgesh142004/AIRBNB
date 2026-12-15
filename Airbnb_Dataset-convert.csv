@@ -1,0 +1,71 @@
+cell_number,cell_type,source
+1,"code","import pandas as pd
+import seaborn as sb
+import numpy as np
+import matplotlib.pyplot as plt"
+2,"code","df=pd.read_csv(""../Datasets/Airbnb_Open_Data.csv"")"
+3,"code","df"
+4,"code","df.dtypes"
+5,"code","df.isnull().sum()"
+6,"code","df.id.unique()
+df.id[df.id.duplicated()]
+df = df.drop_duplicates('id')"
+7,"code","df=df.rename(columns={'NAME':'name'})
+df=df.rename(columns={'host id':'host_id'})
+df=df.rename(columns={'host name':'host_name'})
+df=df.rename(columns={'neighbourhood group':'neighbourhood_group'})
+df=df.rename(columns={'country code':'country_code'})
+df=df.rename(columns={'room type':'room_type'})
+df=df.rename(columns={'Construction year':'Construction_year'})
+df=df.rename(columns={'service fee':'service_fee'})
+df=df.rename(columns={'minimum nights':'minimum_nights'})
+df=df.rename(columns={'number of reviews':'number_of_reviews'})
+df=df.rename(columns={'last review':'last_review'})
+df=df.rename(columns={'review rate number':'review_rate_number'})
+df=df.rename(columns={'calculated host listings count':'calculated_host_listings_count'})"
+8,"code","df"
+9,"code","df['name'].isnull().sum()
+df.name=df.name.fillna('unknown')
+df['host_identity_verified'].isnull().sum()
+df.host_identity_verified=df.host_identity_verified.fillna('unconfirmed')
+df['host_name'].isnull().sum()
+df.host_name=df.host_name.fillna('unknown')
+df['neighbourhood_group'].isnull().sum()
+df.neighbourhood_group=df.neighbourhood_group.fillna('unknown')
+df['neighbourhood'].isnull().sum()
+df.neighbourhood=df.neighbourhood.fillna('unknown')
+df['country'].isnull().sum()
+df.country=df.country.fillna('United States')
+df.country_code=df.country_code.fillna('US')
+df['cancellation_policy'].isnull().sum()
+df.cancellation_policy=df.cancellation_policy.fillna('not mentioned')
+df['Construction_year'].isnull().sum()
+df['price'].isnull().sum()  
+df['service_fee'].isnull().sum()
+df.service_fee=df.service_fee.fillna('0')
+df['minimum_nights'].isnull().sum()
+df['minimum_nights'] = df['minimum_nights'].fillna(1).astype(int)
+df['number_of_reviews'].isnull().sum()
+df['number_of_reviews'] = pd.to_numeric(df['number_of_reviews'], errors='coerce').fillna(0).astype(int)
+df['last_review'].isnull().sum()
+df['review_rate_number'].isnull().sum()
+df['calculated_host_listings_count'].isnull().sum()"
+10,"code","df.neighbourhood_group.unique()
+df.country_code.unique()
+df.instant_bookable.unique()
+df.cancellation_policy.unique()
+df.room_type.unique()
+df.Construction_year.unique()
+df.price.unique()
+df.service_fee.unique()
+df.minimum_nights.unique()
+df.number_of_reviews.unique()
+df.last_review.unique()
+df.review_rate_number.unique()
+df.calculated_host_listings_count.unique()"
+11,"code","calculated_host_listings_count=df['host_name'].value_counts()
+df.neighbourhood_group.value_counts()"
+12,"code","df.price= df.price.replace('[$]','',regex=True)
+df.service_fee= df.service_fee.replace('[$]','',regex=True)"
+13,"code","df"
+14,"code",""
